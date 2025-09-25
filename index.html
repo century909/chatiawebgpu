@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplicación de Chat con Personajes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Aplicación de Chat con Personajes</h1>
+        <div class="setup-section">
+            <label for="character-name">Nombre del Personaje:</label>
+            <input type="text" id="character-name" placeholder="Ingresa el nombre del personaje">
+
+            <label for="character-background">Antecedentes del Personaje:</label>
+            <textarea id="character-background" placeholder="Describe los antecedentes del personaje, personalidad, etc."></textarea>
+
+            <label for="model-select">Seleccionar Modelo:</label>
+            <select id="model-select">
+                <option value="ultra-small">Ultra Pequeño (menos de 1GB)</option>
+                <option value="medium">Mediano (LaMini-Flan-T5)</option>
+                <option value="larger">Más Grande (Qwen1.5-0.5B)</option>
+            </select>
+
+            <button id="start-chat">Iniciar Chat</button>
+        </div>
+
+        <div class="chat-section" id="chat-section" style="display: none;">
+            <div class="loading-section" id="loading-section">
+                <p>Cargando modelo...</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <p id="progress-text">0%</p>
+            </div>
+            <div class="chat-messages" id="chat-messages"></div>
+            <div class="chat-input">
+                <input type="text" id="user-message" placeholder="Escribe tu mensaje...">
+                <button id="send-message">Enviar</button>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="app.js"></script>
+</body>
+</html>
